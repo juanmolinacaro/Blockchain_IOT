@@ -4,3 +4,4 @@ __pycache__/
 config.toml
 .env
 estudios/btc_d.json
+data/spot_btc.jsonl

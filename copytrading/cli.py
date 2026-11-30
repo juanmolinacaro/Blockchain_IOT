@@ -615,6 +615,20 @@ def cmd_candidatas(cfg: Config, args) -> None:
         save(rows)
 
 
+def cmd_spot(cfg: Config, args) -> None:
+    from .spot import Compra, add, hoy, load, report
+
+    if args.precio and (args.btc or args.usd or args.cop):
+        if not args.btc and not args.usd:
+            print("Falta la cantidad: --btc o --usd (los pesos solos no alcanzan sin la tasa de cambio).")
+            return
+        btc = args.btc or args.usd / args.precio
+        add(Compra(args.fecha or hoy(), btc, args.precio, args.cop, args.nota or ""))
+        print(f"Anotada: {btc:.6f} BTC a {args.precio:,.0f}")
+    px = float(HyperliquidSource(cfg.network).mid_prices().get("BTC", 0) or 0)
+    print("\n".join(report(load(), px)))
+
+
 def cmd_avisos(cfg: Config, args) -> None:
     from .avisos import load_events, measure, report, typical_move
 
@@ -753,6 +767,14 @@ def main(argv: list[str] | None = None) -> None:
     cd.add_argument("-n", type=int, default=25)
     cd.add_argument("--no-guardar", action="store_true", help="no escribir data/candidatas.json")
 
+    sp = sub.add_parser("spot", help="compras de BTC en spot de Juan: precio medio, ganancia y plan")
+    sp.add_argument("--precio", type=float, help="precio de compra en USD")
+    sp.add_argument("--btc", type=float, help="BTC comprados")
+    sp.add_argument("--usd", type=float, help="o los dólares puestos")
+    sp.add_argument("--cop", type=float, help="pesos pagados (opcional)")
+    sp.add_argument("--fecha", help="AAAA-MM-DD (por defecto hoy)")
+    sp.add_argument("--nota")
+
     av = sub.add_parser("avisos", help="¿aciertan los avisos de la escucha? precio 15 y 60 min después")
     av.add_argument("--archivo", default="data/hft_eventos.jsonl")
 
@@ -805,7 +827,7 @@ def main(argv: list[str] | None = None) -> None:
      "liquidity": cmd_liquidity, "metodo": cmd_metodo,
      "monitor": cmd_monitor, "diario": cmd_diario, "pools": cmd_pools,
      "aviso-prueba": cmd_aviso_prueba, "billeteras": cmd_billeteras, "ballena": cmd_ballena, "hft": cmd_hft, "memoria": cmd_memoria,
-     "trampas": cmd_trampas, "causa": cmd_causa, "rendimiento": cmd_rendimiento, "candidatas": cmd_candidatas, "avisos": cmd_avisos, "episodios": cmd_episodios, "papel": cmd_papel, "pesos": cmd_pesos}[args.cmd](cfg, args)
+     "trampas": cmd_trampas, "causa": cmd_causa, "rendimiento": cmd_rendimiento, "candidatas": cmd_candidatas, "spot": cmd_spot, "avisos": cmd_avisos, "episodios": cmd_episodios, "papel": cmd_papel, "pesos": cmd_pesos}[args.cmd](cfg, args)
 
 
 if __name__ == "__main__":
