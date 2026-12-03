@@ -1571,3 +1571,14 @@ zonas, en `data/lecturas_td.jsonl` (fechas estimadas con el "Nd" de X y el reloj
 * Los niveles de **swing** (mapas 1D/4H de 3x–25x) se miden aparte, con plazo de 30 días: 57.067 (15 nov) llegó a los
   5,4 días; 51.292 (21 nov) y los cortos del mapa diario del 25 nov (liquidez grande desde **80.000**, "lo más gordo"
   desde **88.000**, según Juan y La Ruta) siguen sin tocar. Corto plazo: 23 zonas, tocadas en 24 h 35 % frente a 15 %.
+
+## La Ruta tras la cascada del 3 dic (31 zonas de corto plazo + 6 de swing)
+
+Juan: "revisa los pools que te envié; creo que los cazó". Medido con todo lo que pasó hasta el 3 dic 17:00:
+* **Pools de largos (debajo del precio, a favor de la tendencia bajista): 15 de 15 tocados** (mediana 0,9 días),
+  incluidos 57.227 (26 nov, tocado el 3 dic), 51.292 (swing, 12 días), ETH 1.534 y 1.508.
+* **Pools de cortos (encima, en contra de la tendencia): 6 de 20** (64.101, 60.810, 60.673, 61.653, ETH 1.735, 1.825).
+* En 24 h: 39 % frente a 20 % de un nivel cualquiera. Ojo: en una caída cualquier nivel de abajo termina tocándose;
+  lo útil es la regla: **en tendencia bajista los pools de largos son objetivo casi seguro; los de cortos solo a
+  veces (rebotes)**. Coincide con el filtro de tendencia del método.
+* Nueva (3 dic 12:41, 4H): "abajo, el más grande, 44.000–50.500" (swing, pendiente).
