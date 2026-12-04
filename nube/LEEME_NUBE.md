@@ -22,7 +22,7 @@ Oracle puede recuperar servidores gratis que casi no usan el procesador (la escu
 ## 3. Crear el servidor
 
 1. Menú ☰ → **Compute → Instances → Create instance**.
-2. **Image**: Ubuntu (22.04 o 24.04).
+2. **Image**: Ubuntu (22.04 o 24.04). Si no deja cambiarla, **Oracle Linux 9 también sirve** (el instalador lo reconoce); en ese caso el usuario para entrar es `opc` en lugar de `ubuntu`.
 3. **Shape**: **Ampere → VM.Standard.A1.Flex** con 1 OCPU y 6 GB (dice "Always Free-eligible"). Si sale "Out of
    capacity", usa **AMD → VM.Standard.E2.1.Micro** (también gratis; alcanza).
 4. **Add SSH keys → Generate a key pair for me → Save private key** (se descarga un archivo `.key`; guárdalo bien).
@@ -33,6 +33,8 @@ Oracle puede recuperar servidores gratis que casi no usan el procesador (la escu
 1. Abre **PowerShell** y escribe (cambia la ruta del archivo y la IP):
 
        ssh -i "C:\Users\TU_USUARIO\Downloads\ssh-key-XXXX.key" ubuntu@IP_PUBLICA
+
+   (con Oracle Linux: `opc@IP_PUBLICA`)
 
    La primera vez pregunta "Are you sure…?" → escribe `yes`.
 2. Ya dentro, pega esto y Enter (tarda 2–3 minutos):

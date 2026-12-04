@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala la escucha 24/7 en un servidor Linux (Ubuntu/Debian; pensado para Oracle Cloud "Always Free").
+# Instala la escucha 24/7 en un servidor Linux (Ubuntu/Debian u Oracle Linux; pensado para Oracle Cloud "Always Free").
 # Uso (en el servidor):  curl -fsSL https://raw.githubusercontent.com/juanmolinacaro/Blockchain_IOT/claude/onchain-replication-strategy-8naui6/nube/instalar.sh | sudo bash
 # Se puede volver a correr sin problema: no borra la carpeta data.
 set -euo pipefail
@@ -12,9 +12,17 @@ NTFY_TOPIC_DEFAULT="juan-ruta-d89ef32a94"
 [ "$(id -u)" -eq 0 ] || { echo "Ejecuta con sudo"; exit 1; }
 
 echo "== 1/6 Paquetes"
-export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq
-apt-get install -y -qq python3 python3-venv git unzip curl ca-certificates >/dev/null
+PY=python3
+if command -v apt-get >/dev/null 2>&1; then              # Ubuntu / Debian
+  export DEBIAN_FRONTEND=noninteractive
+  apt-get update -qq
+  apt-get install -y -qq python3 python3-venv git unzip curl ca-certificates >/dev/null
+elif command -v dnf >/dev/null 2>&1; then                # Oracle Linux / RHEL (la imagen por defecto de Oracle Cloud)
+  dnf install -y -q python3.11 python3.11-pip git unzip curl ca-certificates tar >/dev/null || dnf install -y -q python3 python3-pip git unzip curl tar >/dev/null
+  command -v python3.11 >/dev/null 2>&1 && PY=python3.11
+else
+  echo "Sistema no reconocido: instala Ubuntu o Oracle Linux"; exit 1
+fi
 timedatectl set-timezone America/Bogota 2>/dev/null || true
 
 echo "== 2/6 Memoria de reserva (para servidores de 1 GB)"
@@ -38,7 +46,7 @@ mkdir -p "$DIR/data"
 rm -rf "$TMP"
 
 echo "== 4/6 Python"
-[ -x "$DIR/.venv/bin/python" ] || python3 -m venv "$DIR/.venv"
+[ -x "$DIR/.venv/bin/python" ] || "$PY" -m venv "$DIR/.venv"
 "$DIR/.venv/bin/pip" install -q --upgrade pip
 "$DIR/.venv/bin/pip" install -q -r "$DIR/requirements-escucha.txt"
 chown -R escucha:escucha "$DIR"
