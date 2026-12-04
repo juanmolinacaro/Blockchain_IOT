@@ -1,0 +1,13 @@
+from copytrading.spot import Compra, add, load, report, resumen
+
+
+def test_average_price_and_gain(tmp_path):
+    f = tmp_path / "spot.jsonl"
+    add(Compra("2026-11-27", 0.10, 58_000.0, 24_000_000), f)
+    add(Compra("2026-11-29", 0.10, 57_600.0, 23_800_000), f)
+    cs = load(f)
+    r = resumen(cs, 60_000.0)
+    assert round(r["medio"]) == 57_800 and round(r["btc"], 2) == 0.2 and round(r["ganancia"]) == 440
+    assert r["cop"] == 47_800_000
+    txt = "\n".join(report(cs, 60_000.0))
+    assert "precio medio 57,800" in txt and "165,000" in txt
