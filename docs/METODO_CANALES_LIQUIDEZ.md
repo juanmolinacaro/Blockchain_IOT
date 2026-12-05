@@ -1582,3 +1582,19 @@ Juan: "revisa los pools que te envié; creo que los cazó". Medido con todo lo q
   lo útil es la regla: **en tendencia bajista los pools de largos son objetivo casi seguro; los de cortos solo a
   veces (rebotes)**. Coincide con el filtro de tendencia del método.
 * Nueva (3 dic 12:41, 4H): "abajo, el más grande, 44.000–50.500" (swing, pendiente).
+
+## ¿Compran los grandes en el miedo extremo? Absorción en spot (5 dic 2026)
+
+Juan: "estamos en miedo extremo donde nadie compra… ¿pueden estar comprando por otros medios o jugaditas?".
+Medido en el spot de Binance (72 h hasta el 5 dic 01:20) y en Coinbase:
+* Compra agresiva 50,1 % en 72 h: **+6.000 BTC netos comprados a mercado durante la bajada lenta**; el pánico del
+  viernes de 5 a 8 pm vendió −5.400 BTC.
+* **Absorción** en la vela de 6 pm del 4 dic: 21.450 BTC de volumen, 55 % ventas a mercado, mínimo 42.000 y cierre en
+  45.500: alguien compró con órdenes límite todo lo que el pánico vendió.
+* Libro a ±2 %: compras/ventas 1,27–1,34 (más compra esperando); muro de compra más grande 243 BTC en 43.000.
+* Prima de Coinbase −0,17 % a −0,25 % durante 3 días: EE. UU. (fondos, ETF) todavía no compra fuerte.
+
+Desde ahora la escucha lo vigila sola (`copytrading/spot_escucha.py`, `data/spot_minuto.csv`) con los avisos
+experimentales **🧲 absorción**, **🧱 distribución** y **🇺🇸 prima de Coinbase positiva** (umbrales en
+`windows/LEEME_ESCUCHA.md`). Se medirán como los demás: a 4 y 24 h, cuántas veces el precio fue a favor.
+

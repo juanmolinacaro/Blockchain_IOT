@@ -1299,6 +1299,9 @@ async def run(minutes: float | None = None) -> None:
     # Nasdaq (futuro NQ) para medir si las caídas de BTC vienen de la bolsa: `copytrading causa`
     from . import nasdaq_escucha
     nasdaq_task = asyncio.create_task(nasdaq_escucha.run(stop))
+    # Spot de Binance y prima de Coinbase: absorción (compras escondidas con órdenes límite) — 5 dic
+    from . import spot_escucha
+    spot_task = asyncio.create_task(spot_escucha.run(stop, lambda k, t, b, d: alert(state, k, t, b, d)))
     last_minute = int(time.time() // 60)
     last_radar = last_zones = time.time()
     reconnecting = False
@@ -1461,6 +1464,7 @@ async def run(minutes: float | None = None) -> None:
             await asyncio.sleep(10)
     binance_task.cancel()
     nasdaq_task.cancel()
+    spot_task.cancel()
 
 
 def _keep_awake() -> None:

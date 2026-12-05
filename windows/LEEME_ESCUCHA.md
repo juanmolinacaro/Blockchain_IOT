@@ -68,6 +68,13 @@ de la mecha). Se mide unas semanas antes de decidir si llega al móvil.
   Desde el 11 nov: si la vela confirma lejos del nivel planeado, llega **⏳ "confirmado, pero lejos de la
   entrada: orden límite en …"** (no entrar a mercado); dice si el precio está en la parte alta o baja del
   canal de 1H; y las operaciones abiertas avisan **🔒 cuándo subir el stop a la entrada**, **🎯 TP1** y stop.
+* **🧲 Venden a mercado pero alguien absorbe / 🧱 compran a mercado pero alguien distribuye** (desde el 5 dic,
+  experimental): en el **spot** de Binance, en la última hora el volumen es ≥ 1,5× lo normal, la venta agresiva
+  supera a la compra en ≥ 10 % del volumen y el precio no baja más de 0,2 % → alguien grande compra con órdenes
+  límite (no a mercado). Dice el muro de compra más grande del libro (≥ 100 BTC / 1.000 ETH, a menos de 5 %).
+  🧱 es lo contrario: compran a mercado y el precio no sube. Máximo uno cada 3 horas por moneda.
+* **🇺🇸 La prima de Coinbase pasó a positiva** (desde el 5 dic, experimental): después de un día en negativo, en
+  Coinbase (EE. UU.: fondos, ETF) se paga más que en Binance durante una hora. Señal de piso a confirmar.
 * **🐋 La cuenta líder COMPRA / VENDE agresivo**: la cuenta que gana con más eficiencia (hoy 0xfc66)
   empujó más de $1M en una hora. Medido: la dirección se cumplió a 4 horas en 10 de 12 casos (no en la
   hora siguiente). No es entrada por sí sola: mira la zona y el semáforo.
@@ -108,6 +115,9 @@ En la carpeta `data`:
 * `nasdaq_minuto.csv`: cada minuto, el futuro del Nasdaq 100 (de Yahoo Finanzas, cada 5 minutos con
   algo de retraso). Sirve para medir si las caídas de BTC vienen de la bolsa o si la noticia es la
   disculpa. Al arrancar debe salir **"Nasdaq datos ✓"**.
+* `spot_minuto.csv` (desde el 5 dic): cada minuto, del **spot** de Binance (BTC y ETH): volumen, compra y venta
+  agresiva, órdenes en el libro a ±2 %, el muro de compra y de venta más grande (precio y tamaño) y la prima de
+  Coinbase en %. Al arrancar debe salir **"Spot Binance y Coinbase ✓"**.
 * `ballenas_liq.jsonl` (desde el 26 nov): cada hora, dónde se liquidan de verdad las posiciones de las 300 cuentas
   más grandes cerca del precio, para medir si el precio va a buscarlas.
 * `hft_cohorte.json`: las 30 cuentas que se estudian este mes (se revisan y descartan cada mes).
