@@ -5,3 +5,4 @@ config.toml
 .env
 estudios/btc_d.json
 data/spot_btc.jsonl
+data/cache_piso/

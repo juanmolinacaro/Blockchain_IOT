@@ -117,7 +117,8 @@ En la carpeta `data`:
   disculpa. Al arrancar debe salir **"Nasdaq datos ✓"**.
 * `spot_minuto.csv` (desde el 5 dic): cada minuto, del **spot** de Binance (BTC y ETH): volumen, compra y venta
   agresiva, órdenes en el libro a ±2 %, el muro de compra y de venta más grande (precio y tamaño) y la prima de
-  Coinbase en %. Al arrancar debe salir **"Spot Binance y Coinbase ✓"**.
+  Coinbase en % (corregida por el precio del USDT, columna `usdt_usd`; si tenías el archivo con las columnas viejas se
+  guarda como `spot_minuto_v1.csv`). Al arrancar debe salir **"Spot Binance y Coinbase ✓"**.
 * `ballenas_liq.jsonl` (desde el 26 nov): cada hora, dónde se liquidan de verdad las posiciones de las 300 cuentas
   más grandes cerca del precio, para medir si el precio va a buscarlas.
 * `hft_cohorte.json`: las 30 cuentas que se estudian este mes (se revisan y descartan cada mes).

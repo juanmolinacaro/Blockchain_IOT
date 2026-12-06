@@ -36,3 +36,18 @@ def test_premium_turns_positive():
     day = [-0.002] * (24 * 60 - 60) + [0.001] * 60
     assert se.premium_turns_positive(day)
     assert not se.premium_turns_positive([0.001] * (24 * 60))                     # ya era positiva
+
+
+def test_premium_is_adjusted_by_usdt():
+    # Coinbase 46.000 USD, Binance 46.060 USDT, USDT vale 0,9987 USD: no hay prima de verdad
+    assert abs(se.adjusted_premium(46_000, 46_060, 0.9987)) < 0.0001
+    assert round(se.adjusted_premium(46_000, 46_060, None), 4) == -0.0013
+
+
+def test_write_rows_moves_old_header(tmp_path, monkeypatch):
+    path = tmp_path / "spot_minuto.csv"
+    path.write_text("hora_col,moneda\nx,y\n", encoding="utf-8")
+    monkeypatch.setattr(se, "CSV_PATH", path)
+    assert se.write_rows([["a"] * len(se.HEADER)], []) == []
+    assert path.read_text(encoding="utf-8").splitlines()[0] == ",".join(se.HEADER)
+    assert (tmp_path / "spot_minuto_v1.csv").exists()

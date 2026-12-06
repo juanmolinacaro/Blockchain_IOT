@@ -1592,9 +1592,37 @@ Medido en el spot de Binance (72 h hasta el 5 dic 01:20) y en Coinbase:
 * **Absorción** en la vela de 6 pm del 4 dic: 21.450 BTC de volumen, 55 % ventas a mercado, mínimo 42.000 y cierre en
   45.500: alguien compró con órdenes límite todo lo que el pánico vendió.
 * Libro a ±2 %: compras/ventas 1,27–1,34 (más compra esperando); muro de compra más grande 243 BTC en 43.000.
-* Prima de Coinbase −0,17 % a −0,25 % durante 3 días: EE. UU. (fondos, ETF) todavía no compra fuerte.
+* Prima de Coinbase −0,17 % a −0,25 % durante 3 días. **Corregido el 6 dic**: era casi todo el USDT cotizando a
+  0,998–0,999 dólares; corregida por el USDT la prima estaba en 0 (ni compra ni venta especial de EE. UU.).
 
 Desde ahora la escucha lo vigila sola (`copytrading/spot_escucha.py`, `data/spot_minuto.csv`) con los avisos
 experimentales **🧲 absorción**, **🧱 distribución** y **🇺🇸 prima de Coinbase positiva** (umbrales en
 `windows/LEEME_ESCUCHA.md`). Se medirán como los demás: a 4 y 24 h, cuántas veces el precio fue a favor.
+
+## ¿Se ve en spot cuando los grandes compran el piso? (6 dic 2026, `estudios/piso_ciclo.py`)
+
+Juan: "revisa el piso del ciclo pasado (~16.000): ¿hubo compras fuertes?". Binance spot diario desde 2017 y Coinbase.
+* **En el piso de nov 2022 (15.476) no hubo compra fuerte a mercado.** El neto siguió vendedor: −51.000 BTC en los
+  30 días antes, −43.000 en los 30 días después y −56.000 entre los días 31 y 90, mientras el precio subía de 16.800
+  a 24.300 (+44 %). Lo mismo tras el covid (mar 2020): −175.000 BTC netos vendidos entre los días 31 y 90 y el precio
+  +44 %. **Los grandes no compran a mercado: compran con órdenes límite y por OTC, y el precio sube aunque el flujo
+  visible sea vendedor.** Ojo: Binance tiene un sesgo vendedor desde 2020 (incluso en la subida de 2020-H2, +217 %,
+  el neto fue −323.000 BTC), así que el delta solo sirve comparado con lo normal.
+* **La prima de Coinbase hay que corregirla por el USDT.** En nov 2022 la prima "sin corregir" fue −0,1 % a −0,33 %
+  durante 3 semanas, pero era el USDT en 0,997–0,999 tras FTX; corregida, estuvo en 0. Igual ahora. La escucha ya
+  guarda y avisa con la prima corregida (columna `usdt_usd` en `spot_minuto.csv`).
+* Señales probadas en mercado bajista (BTC ≥ 50 % bajo el máximo; base: +28 % a 180 d y aún faltaba −18 %):
+  - **Absorción diaria** (volumen ≥ 2×, venta agresiva sobre lo normal, cierre en la mitad alta): 8 casos, **no marca
+    el piso**: a 90 d −12 % y todavía faltaba −50 % de caída (mediana). Sale en los rebotes dentro de la bajada
+    (p. ej. 21 nov 2026 en 60.216, luego 40.833). Sirve para saber dónde se defiende, no que ya es el fondo.
+  - **Divergencia de 14 d** (precio +5 % con venta agresiva sobre lo normal): 10 casos, a 180 d +49 % (7 de 10), pero
+    aún faltaba −17 % (mediana) y en 3 casos −50 % o más.
+  - **Doble piso con menos volumen** (nuevo mínimo hasta 5 % bajo el anterior, de 5–40 días antes, con ≤ 60 % de su
+    volumen): 3 casos — jun 2021 (28.805) y **nov 2022 (15.476: 44 % del volumen del 9 nov)** fueron el piso; jun 2026
+    (59.103) dio +41 % a 90 d y luego se rompió (−31 %). Es la mejor, pero son pocos casos.
+  - **USDT vuelve a la par** tras ≥ 10 días con descuento: 4 casos, mixto (nov 2022 fue el piso; ago 2026 faltaba −44 %).
+* Conclusión para spot: ninguna señal de flujo dice "ya tocó fondo". Lo más parecido es el doble piso con menos volumen
+  (vendedores agotados). Para el 6 dic: el mínimo 40.833 fue un día después de 42.000 con el mismo volumen; si en
+  5–40 días vuelve a 40.800–38.800 con mucho menos volumen y cierra arriba, se cumple el patrón. Mientras tanto,
+  comprar escalonado sigue siendo lo razonable. Falta medir lo de la cadena (salidas de exchanges, mesas OTC, ETF).
 

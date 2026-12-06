@@ -8,7 +8,9 @@ BTC de volumen con 55 % de ventas a mercado y cerró en 45.500 desde un mínimo 
 Cada minuto guarda en `data/spot_minuto.csv`, para BTC y ETH:
   * volumen de la vela de 1 m de spot (Binance) y cuánto fue compra o venta agresiva;
   * órdenes de compra y de venta en el libro a ±2 % y el **muro** más grande de cada lado (precio y tamaño);
-  * la **prima de Coinbase** (precio en Coinbase USD frente a Binance USDT): positiva = compra fuerte en EE. UU.
+  * la **prima de Coinbase** (precio en Coinbase USD frente a Binance USDT), **corregida por el precio del USDT**:
+    positiva = compra fuerte en EE. UU. Sin corregir engaña: con el USDT en 0,998 la prima sale −0,2 % aunque nadie
+    venda (6 dic: la "prima negativa" de 3 días era casi toda el descuento del USDT; ver `estudios/piso_ciclo.py`).
 
 Avisos (experimentales, se guardan para medirlos):
   * 🧲 **absorción**: en 60 min la venta agresiva supera a la compra en ≥ 10 % del volumen, con volumen ≥ 1,5× lo
@@ -30,10 +32,11 @@ log = logging.getLogger("escucha")
 COT = timezone(timedelta(hours=-5))
 CSV_PATH = Path("data/spot_minuto.csv")
 HEADER = ["hora_col", "moneda", "precio", "volumen", "compra_agresiva", "venta_agresiva", "libro_compra_2pct",
-          "libro_venta_2pct", "muro_compra_px", "muro_compra", "muro_venta_px", "muro_venta", "prima_coinbase_pct"]
+          "libro_venta_2pct", "muro_compra_px", "muro_compra", "muro_venta_px", "muro_venta", "prima_coinbase_pct", "usdt_usd"]
 SYMBOLS = {"BTC": ("BTCUSDT", "BTC-USD"), "ETH": ("ETHUSDT", "ETH-USD")}
 BINANCE = ["https://api.binance.com", "https://data-api.binance.vision"]
 COINBASE = "https://api.exchange.coinbase.com/products/{p}/ticker"
+USDT_USD = "USDT-USD"
 POLL_S = 60
 WINDOW = 60                        # minutos para medir la absorción
 VOL_MULT = 1.5
@@ -96,7 +99,19 @@ def _get(session, path: str, params: dict) -> object:
     raise last or RuntimeError("sin respuesta")
 
 
-def poll_coin(session, coin: str, after_ms: int) -> tuple[list[dict], dict, float | None]:
+def coinbase_price(session, product: str) -> float:
+    r = session.get(COINBASE.format(p=product), headers=UA, timeout=10)
+    r.raise_for_status()
+    return float(r.json()["price"])
+
+
+def adjusted_premium(cb_usd: float, binance_usdt: float, usdt_usd: float | None) -> float:
+    """Prima de Coinbase en dólares de verdad: Binance cotiza en USDT, que puede valer 0,998 o 1,001 dólares."""
+    return cb_usd / (binance_usdt * (usdt_usd or 1.0)) - 1
+
+
+def poll_coin(session, coin: str, after_ms: int, usdt_usd: float | None = None
+              ) -> tuple[list[dict], dict, float | None]:
     sym, cb = SYMBOLS[coin]
     now_ms = int(time.time() * 1000)
     kl = _get(session, "/api/v3/klines", {"symbol": sym, "interval": "1m", "limit": 5})
@@ -114,10 +129,8 @@ def poll_coin(session, coin: str, after_ms: int) -> tuple[list[dict], dict, floa
     book = book_summary(bids, asks, mid) if mid else {}
     prem = None
     try:
-        r = session.get(COINBASE.format(p=cb), headers=UA, timeout=10)
-        r.raise_for_status()
         if mid:
-            prem = float(r.json()["price"]) / mid - 1
+            prem = adjusted_premium(coinbase_price(session, cb), mid, usdt_usd)
     except Exception:
         pass
     return rows, book, prem
@@ -128,8 +141,12 @@ def write_rows(rows: list[list], pending: list[list]) -> list[list]:
     if not pending:
         return []
     try:
-        new = not CSV_PATH.exists()
         CSV_PATH.parent.mkdir(parents=True, exist_ok=True)
+        if CSV_PATH.exists():
+            with CSV_PATH.open(encoding="utf-8") as fh:
+                if fh.readline().strip() != ",".join(HEADER):        # columnas viejas: se guarda aparte
+                    CSV_PATH.replace(CSV_PATH.with_name(CSV_PATH.stem + "_v1.csv"))
+        new = not CSV_PATH.exists()
         with CSV_PATH.open("a", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
             if new:
@@ -156,8 +173,12 @@ async def run(should_stop, alert) -> None:
     while not should_stop():
         try:
             out = []
+            try:
+                usdt = await asyncio.to_thread(coinbase_price, session, USDT_USD)
+            except Exception:
+                usdt = None
             for coin in SYMBOLS:
-                rows, book, prem = await asyncio.to_thread(poll_coin, session, coin, after[coin])
+                rows, book, prem = await asyncio.to_thread(poll_coin, session, coin, after[coin], usdt)
                 if prem is not None:
                     premiums[coin].append(prem)
                 for r in rows:
@@ -169,7 +190,7 @@ async def run(should_stop, alert) -> None:
                                 r["precio"], round(r["volumen"], 4), round(r["compra"], 4), round(r["venta"], 4),
                                 round(book.get("libro_compra", 0), 2), round(book.get("libro_venta", 0), 2),
                                 wb[0], round(wb[1], 3), wa[0], round(wa[1], 3),
-                                "" if prem is None else round(prem * 100, 4)])
+                                "" if prem is None else round(prem * 100, 4), "" if usdt is None else usdt])
                 check(coin, hist[coin], minute_vols[coin], premiums[coin], book, alert, last_alert)
             pending = await asyncio.to_thread(write_rows, out, pending)
             if first:
