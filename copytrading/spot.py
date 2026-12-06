@@ -1,0 +1,79 @@
+"""Registro de las compras de BTC en spot de Juan (acumulación de largo plazo, separada del trading).
+
+Cada compra es una línea de `data/spot_btc.jsonl` (archivo privado: está en .gitignore porque el repositorio es
+público). Con el precio actual da: BTC acumulados, dinero puesto, precio medio, valor y ganancia, y el plan de
+compras (57.300 / 55.200 / 51.300) y de ventas por partes (76k / 80–88k / 126k / 165k) acordado el 30 nov 2026.
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import asdict, dataclass
+from datetime import datetime
+from pathlib import Path
+
+FILE = Path("data/spot_btc.jsonl")
+PLAN_COMPRA = [(57_300, "piso del rango de la semana"), (55_200, "mínimo del 21 nov"),
+               (51_300, "bloque grande de swing (La Ruta)")]
+PLAN_VENTA = [(76_000, "EMA 200 diaria: cambio de tendencia"), (80_000, "empieza la liquidez grande de cortos (1D)"),
+              (88_000, "lo más gordo del mapa diario"), (126_300, "máximo histórico"), (165_000, "objetivo del ciclo")]
+
+
+@dataclass
+class Compra:
+    fecha: str
+    btc: float
+    precio: float            # USD por BTC
+    cop: float | None = None  # pesos pagados (opcional)
+    nota: str = ""
+
+    @property
+    def usd(self) -> float:
+        return self.btc * self.precio
+
+
+def load(path: Path = FILE) -> list[Compra]:
+    if not path.exists():
+        return []
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            out.append(Compra(**json.loads(line)))
+    return out
+
+
+def add(c: Compra, path: Path = FILE) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(asdict(c), ensure_ascii=False) + "\n")
+
+
+def resumen(compras: list[Compra], precio: float) -> dict:
+    btc = sum(c.btc for c in compras)
+    usd = sum(c.usd for c in compras)
+    cop = sum(c.cop for c in compras if c.cop) if all(c.cop for c in compras) and compras else None
+    medio = usd / btc if btc else 0.0
+    valor = btc * precio
+    return {"btc": btc, "usd": usd, "cop": cop, "medio": medio, "valor": valor, "ganancia": valor - usd,
+            "pct": (valor / usd - 1) if usd else 0.0, "compras": len(compras)}
+
+
+def report(compras: list[Compra], precio: float) -> list[str]:
+    if not compras:
+        return ["Todavía no hay compras anotadas."]
+    r = resumen(compras, precio)
+    lines = [f"BTC en spot: {r['btc']:.6f} BTC en {r['compras']} compras · precio medio {r['medio']:,.0f} USD",
+             f"Puesto: {r['usd']:,.0f} USD" + (f" ({r['cop']:,.0f} COP)" if r["cop"] else "")
+             + f" · vale hoy {r['valor']:,.0f} USD a {precio:,.0f} · {r['ganancia']:+,.0f} USD ({r['pct']:+.1%})", ""]
+    for c in compras:
+        lines.append(f"  {c.fecha}  {c.btc:.6f} BTC a {c.precio:,.0f}" + (f" ({c.cop:,.0f} COP)" if c.cop else "")
+                     + (f" · {c.nota}" if c.nota else ""))
+    lines += ["", "Plan de compras (reserva por partes):"]
+    lines += [f"  {lvl:>7,} ({lvl / precio - 1:+.1%}) · {why}" for lvl, why in PLAN_COMPRA]
+    lines += ["Plan de ventas por partes (20–25 % en cada uno):"]
+    lines += [f"  {lvl:>7,} ({lvl / precio - 1:+.1%}) · {why} · ganancia sobre tu precio medio "
+              f"{lvl / r['medio'] - 1:+.0%}" for lvl, why in PLAN_VENTA]
+    return lines
+
+
+def hoy() -> str:
+    return datetime.now().strftime("%Y-%m-%d")
