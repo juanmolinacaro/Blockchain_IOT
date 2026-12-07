@@ -58,6 +58,14 @@ def resumen(compras: list[Compra], precio: float) -> dict:
             "pct": (valor / usd - 1) if usd else 0.0, "compras": len(compras)}
 
 
+def dos_anos(fecha: str) -> str:
+    """Desde este día la venta es ganancia ocasional (15 % en Colombia, guardado ≥ 2 años); antes, renta ordinaria."""
+    y, m, d = (int(x) for x in fecha[:10].split("-"))
+    if (m, d) == (2, 29):
+        d = 28
+    return f"{y + 2:04d}-{m:02d}-{d:02d}"
+
+
 def report(compras: list[Compra], precio: float) -> list[str]:
     if not compras:
         return ["Todavía no hay compras anotadas."]
@@ -67,7 +75,11 @@ def report(compras: list[Compra], precio: float) -> list[str]:
              + f" · vale hoy {r['valor']:,.0f} USD a {precio:,.0f} · {r['ganancia']:+,.0f} USD ({r['pct']:+.1%})", ""]
     for c in compras:
         lines.append(f"  {c.fecha}  {c.btc:.6f} BTC a {c.precio:,.0f}" + (f" ({c.cop:,.0f} COP)" if c.cop else "")
-                     + (f" · {c.nota}" if c.nota else ""))
+                     + f" · 2 años: {dos_anos(c.fecha)}" + (f" · {c.nota}" if c.nota else ""))
+    hoy_ = hoy()
+    listo = sum(c.btc for c in compras if dos_anos(c.fecha) <= hoy_)
+    lines += ["", f"Vendible al 15 % (ganancia ocasional) hoy: {listo:.6f} BTC de {r['btc']:.6f}; "
+                  f"todo desde el {max(dos_anos(c.fecha) for c in compras)}. Antes de vender, confirmar con el contador."]
     lines += ["", "Plan de compras (reserva por partes):"]
     lines += [f"  {lvl:>7,} ({lvl / precio - 1:+.1%}) · {why}" for lvl, why in PLAN_COMPRA]
     lines += ["Plan de ventas por partes (20–25 % en cada uno):"]

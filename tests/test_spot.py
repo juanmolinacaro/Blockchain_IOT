@@ -11,3 +11,8 @@ def test_average_price_and_gain(tmp_path):
     assert r["cop"] == 47_800_000
     txt = "\n".join(report(cs, 60_000.0))
     assert "precio medio 57,800" in txt and "165,000" in txt
+
+
+def test_dos_anos():
+    from copytrading.spot import dos_anos
+    assert dos_anos("2026-12-06") == "2028-12-06" and dos_anos("2028-02-29") == "2030-02-28"
