@@ -12,8 +12,9 @@ from datetime import datetime
 from pathlib import Path
 
 FILE = Path("data/spot_btc.jsonl")
-PLAN_COMPRA = [(57_300, "piso del rango de la semana"), (55_200, "mínimo del 21 nov"),
-               (51_300, "bloque grande de swing (La Ruta)")]
+PLAN_COMPRA = [(45_000, "muro de compra en el libro (6 dic)"), (43_000, "muro de 243 BTC del 4-5 dic"),
+               (40_800, "mínimo del 5 dic: doble piso si vuelve con menos volumen"),
+               (38_800, "5 % bajo el mínimo: límite del patrón de doble piso")]
 PLAN_VENTA = [(76_000, "EMA 200 diaria: cambio de tendencia"), (80_000, "empieza la liquidez grande de cortos (1D)"),
               (88_000, "lo más gordo del mapa diario"), (126_300, "máximo histórico"), (165_000, "objetivo del ciclo")]
 
