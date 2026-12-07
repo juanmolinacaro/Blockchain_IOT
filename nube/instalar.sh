@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Instala la escucha 24/7 en un servidor Linux (Ubuntu/Debian u Oracle Linux; pensado para Oracle Cloud "Always Free").
 # Uso (en el servidor):  curl -fsSL https://raw.githubusercontent.com/juanmolinacaro/Blockchain_IOT/claude/onchain-replication-strategy-8naui6/nube/instalar.sh | sudo bash
+# Pide el tema de ntfy la primera vez (no va en el repositorio, que es público) y lo guarda en /etc/escucha/escucha.env.
 # Se puede volver a correr sin problema: no borra la carpeta data.
 set -euo pipefail
 
 BRANCH="claude/onchain-replication-strategy-8naui6"
 ZIP="https://github.com/juanmolinacaro/Blockchain_IOT/archive/refs/heads/${BRANCH}.zip"
 DIR=/opt/escucha
-NTFY_TOPIC_DEFAULT="juan-ruta-d89ef32a94"
 
 [ "$(id -u)" -eq 0 ] || { echo "Ejecuta con sudo"; exit 1; }
 
@@ -53,7 +53,15 @@ chown -R escucha:escucha "$DIR"
 
 echo "== 5/6 Configuración"
 if [ ! -f /etc/escucha/escucha.env ]; then
-  echo "NTFY_TOPIC=${NTFY_TOPIC_DEFAULT}" > /etc/escucha/escucha.env
+  TOPIC="${NTFY_TOPIC:-}"
+  if [ -z "$TOPIC" ] && [ -r /dev/tty ]; then
+    read -r -p "Tema de ntfy (el mismo que tienes en la app del celular): " TOPIC < /dev/tty || true
+  fi
+  if [ -z "$TOPIC" ]; then
+    TOPIC="alertas-$(head -c 8 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+    echo "Tema nuevo: $TOPIC  → suscríbete a él en la app ntfy"
+  fi
+  echo "NTFY_TOPIC=${TOPIC}" > /etc/escucha/escucha.env
 fi
 chmod 640 /etc/escucha/escucha.env; chgrp escucha /etc/escucha/escucha.env
 

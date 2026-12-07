@@ -134,3 +134,14 @@ adelantan a los barridos.
 Es automático: cada vez que abres `escuchar_hft.bat`, busca la última versión en GitHub y reemplaza
 solo el código. Tu carpeta `data` (lo guardado) no se toca. Si no hay internet, arranca con la
 versión que ya tienes.
+
+## Seguridad (7 dic 2026): primero la seguridad
+
+El repositorio es **público**. En él nunca van: el tema de ntfy, tokens, claves, las compras de spot
+(`data/spot_btc.jsonl`), capturas del celular ni datos personales.
+* El tema de ntfy se guarda en el archivo privado `%USERPROFILE%\.escucha_ntfy.txt` (fuera de la carpeta del
+  programa). Para crear uno nuevo: doble clic en **`windows\cambiar_tema_ntfy.bat`**, suscríbete en la app al tema que
+  muestra y borra el viejo (`juan-ruta-…`, que estuvo en el repositorio y ya no es privado). Luego reinicia la escucha.
+* En el servidor el tema va en `/etc/escucha/escucha.env` (el instalador lo pide la primera vez) y el token de GitHub en
+  `/etc/escucha/github_token`; la subida de datos nunca copia esos archivos ni las compras de spot.
+

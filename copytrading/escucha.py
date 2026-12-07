@@ -1502,6 +1502,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--minutos", type=float, help="parar tras N minutos (por defecto, nunca)")
     ap.add_argument("--ntfy-topic", help="tema de ntfy para los avisos (o variable NTFY_TOPIC)")
     args = ap.parse_args(argv)
+    from .notify import load_local_topic
+    local = load_local_topic()
+    if local:                                   # el archivo privado manda sobre el tema viejo del .bat
+        os.environ["NTFY_TOPIC"] = local
     if args.ntfy_topic:
         os.environ["NTFY_TOPIC"] = args.ntfy_topic
     logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")

@@ -3,7 +3,9 @@
 Canales:
   * ntfy (https://ntfy.sh): app gratuita de notificaciones push. Basta con suscribirse en la
     app a un tema (topic) con un nombre difícil de adivinar. Variable: NTFY_TOPIC
-    (o --ntfy-topic). Servidor propio opcional: NTFY_SERVER.
+    (o --ntfy-topic), o el archivo privado ~/.escucha_ntfy.txt (fuera del repositorio; lo crea
+    windows/cambiar_tema_ntfy.bat). El tema NUNCA va en el repositorio: es público y quien lo sepa puede
+    leer los avisos o mandar avisos falsos. Servidor propio opcional: NTFY_SERVER.
   * Telegram: bot propio creado con @BotFather. Variables: TELEGRAM_BOT_TOKEN y
     TELEGRAM_CHAT_ID. El token es secreto: va en las variables del entorno, nunca en el repo.
 """
@@ -12,10 +14,21 @@ from __future__ import annotations
 import base64
 import logging
 import os
+from pathlib import Path
 
 import requests
 
 log = logging.getLogger(__name__)
+TOPIC_FILE = Path.home() / ".escucha_ntfy.txt"
+
+
+def load_local_topic(path: Path | None = None) -> str | None:
+    """Tema de ntfy guardado en el computador (fuera del repositorio)."""
+    try:
+        topic = (path or TOPIC_FILE).read_text(encoding="utf-8").strip()
+    except OSError:
+        return None
+    return topic or None
 
 PRIORITY = {"SEÑAL": "urgent", "CERRADA": "high", "VIGILAR": "default", "PRUEBA": "default", "ESTADO": "min"}
 TAGS = {"SEÑAL": "rotating_light", "CERRADA": "white_check_mark", "VIGILAR": "eyes", "PRUEBA": "test_tube",

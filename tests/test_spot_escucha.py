@@ -51,3 +51,13 @@ def test_write_rows_moves_old_header(tmp_path, monkeypatch):
     assert se.write_rows([["a"] * len(se.HEADER)], []) == []
     assert path.read_text(encoding="utf-8").splitlines()[0] == ",".join(se.HEADER)
     assert (tmp_path / "spot_minuto_v1.csv").exists()
+
+
+def test_local_ntfy_topic(tmp_path):
+    from copytrading import notify, tema_ntfy
+    f = tmp_path / "tema.txt"
+    assert notify.load_local_topic(f) is None
+    t = tema_ntfy.new_topic()
+    assert t.startswith("alertas-") and len(t) == 24 and t != tema_ntfy.new_topic()
+    tema_ntfy.save(t, f)
+    assert notify.load_local_topic(f) == t

@@ -22,8 +22,11 @@ echo Buscando actualizaciones...
 ".venv\Scripts\python.exe" -m copytrading.actualizar
 ".venv\Scripts\python.exe" -m pip install --quiet -r requirements-escucha.txt
 
-REM Tema de ntfy para los avisos (el mismo del monitor)
-set NTFY_TOPIC=juan-ruta-d89ef32a94
+REM El tema de ntfy NO va aqui (el repositorio es publico): se guarda en %USERPROFILE%\.escucha_ntfy.txt
+if not exist "%USERPROFILE%\.escucha_ntfy.txt" (
+  echo Falta el tema de ntfy para los avisos. Se crea ahora:
+  ".venv\Scripts\python.exe" -m copytrading.tema_ntfy
+)
 
 :loop
 ".venv\Scripts\python.exe" -m copytrading.escucha

@@ -25,6 +25,7 @@ git -C "$WORK" config user.email "escucha-nube@users.noreply.github.com"
 mkdir -p "$WORK/data"
 # copia segura: solo lo que la escucha guarda
 for f in "$DIR"/data/*.csv "$DIR"/data/*.jsonl "$DIR"/data/*.json "$DIR"/data/*.txt; do
+  case "$(basename "$f")" in spot_*btc*|*token*|*ntfy*|*tema*|*secret*|*.env) continue ;; esac   # nunca lo privado
   [ -f "$f" ] && cp -f "$f" "$WORK/data/"
 done
 git -C "$WORK" add -A data
