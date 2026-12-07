@@ -5,5 +5,6 @@ set -euo pipefail
 read -r -s -p "Pega el token de GitHub (no se verá) y pulsa Enter: " T; echo
 [ -n "$T" ] || { echo "Vacío: no se guardó nada."; exit 1; }
 umask 077; printf '%s' "$T" > /etc/escucha/github_token
+chgrp escucha /etc/escucha/github_token && chmod 640 /etc/escucha/github_token   # la escucha lo lee para actualizarse
 echo "Token guardado. Probando la subida..."
 bash /opt/escucha/nube/subir_datos.sh

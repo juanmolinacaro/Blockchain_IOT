@@ -9,16 +9,13 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 COT = timezone(timedelta(hours=-5))
-URL = ("https://raw.githubusercontent.com/juanmolinacaro/Blockchain_IOT/"
-       "claude/onchain-replication-strategy-8naui6/data/calendario.json")
 LOCAL = Path("data/calendario.json")
 
 
 def load() -> dict:
-    import urllib.request
+    from .github_privado import read_file
     try:
-        with urllib.request.urlopen(URL, timeout=15) as r:
-            return json.loads(r.read().decode("utf-8"))
+        return json.loads(read_file("data/calendario.json").decode("utf-8"))
     except Exception:
         try:
             return json.loads(LOCAL.read_text(encoding="utf-8"))

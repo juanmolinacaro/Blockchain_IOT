@@ -144,4 +144,12 @@ El repositorio es **público**. En él nunca van: el tema de ntfy, tokens, clave
   muestra y borra el viejo (`juan-ruta-…`, que estuvo en el repositorio y ya no es privado). Luego reinicia la escucha.
 * En el servidor el tema va en `/etc/escucha/escucha.env` (el instalador lo pide la primera vez) y el token de GitHub en
   `/etc/escucha/github_token`; la subida de datos nunca copia esos archivos ni las compras de spot.
+* **Repositorio privado** (gratis en GitHub). Orden, para que la escucha no deje de actualizarse:
+  1. Abre la escucha una vez con el repositorio todavía público (se actualiza sola) y ciérrala.
+  2. En GitHub crea un token *fine-grained* de **solo lectura** (Contents: Read-only) solo para este repositorio.
+  3. Doble clic en **`windows\poner_token_github.bat`** y pega el token (no se ve al pegarlo). Se guarda en
+     `%USERPROFILE%\.escucha_github.txt`. El token nunca va en el chat ni en el repositorio.
+  4. Pon el repositorio en privado (Settings → General → Danger Zone → Change visibility → Private).
+  En el servidor, `sudo bash /opt/escucha/nube/poner_token.sh` guarda su token (ese sí con permiso de escritura,
+  para subir los datos) y la escucha lo usa también para actualizarse.
 

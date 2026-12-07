@@ -617,17 +617,14 @@ SQUEEZE_RANGE = 0.004       # 60 min con rango < 0,4 %: el precio se comprime (s
 SQUEEZE_COOLDOWN_S = 3 * 3600
 
 
-WATCH_URL = ("https://raw.githubusercontent.com/juanmolinacaro/Blockchain_IOT/"
-             "claude/onchain-replication-strategy-8naui6/data/vigilar.json")
 WATCH_LOCAL = Path("data/vigilar.json")
 
 
 def load_watch() -> list[dict]:
     """Planes a vigilar: primero de GitHub (así se añaden sin reiniciar), si no, el archivo local."""
-    import urllib.request
+    from .github_privado import read_file
     try:
-        with urllib.request.urlopen(WATCH_URL, timeout=15) as r:
-            data = json.loads(r.read().decode("utf-8"))
+        data = json.loads(read_file("data/vigilar.json").decode("utf-8"))
     except Exception:
         try:
             data = json.loads(WATCH_LOCAL.read_text(encoding="utf-8"))

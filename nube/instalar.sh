@@ -35,7 +35,16 @@ echo "== 3/6 Programa"
 id escucha >/dev/null 2>&1 || useradd --system --create-home --home-dir "$DIR" --shell /usr/sbin/nologin escucha
 mkdir -p "$DIR" /etc/escucha
 TMP=$(mktemp -d)
-curl -fsSL "$ZIP" -o "$TMP/codigo.zip"
+GH_TOKEN="${GITHUB_TOKEN:-$(cat /etc/escucha/github_token 2>/dev/null || true)}"
+if [ -n "$GH_TOKEN" ]; then                               # repositorio privado: con el token
+  curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+    "https://api.github.com/repos/juanmolinacaro/Blockchain_IOT/zipball/${BRANCH}" -o "$TMP/codigo.zip"
+  if [ ! -s /etc/escucha/github_token ]; then
+    (umask 077; printf '%s' "$GH_TOKEN" > /etc/escucha/github_token)
+  fi
+else
+  curl -fsSL "$ZIP" -o "$TMP/codigo.zip"
+fi
 unzip -q "$TMP/codigo.zip" -d "$TMP"
 SRC=$(find "$TMP" -maxdepth 1 -mindepth 1 -type d | head -1)
 for item in copytrading nube windows requirements.txt requirements-escucha.txt; do
@@ -64,6 +73,7 @@ if [ ! -f /etc/escucha/escucha.env ]; then
   echo "NTFY_TOPIC=${TOPIC}" > /etc/escucha/escucha.env
 fi
 chmod 640 /etc/escucha/escucha.env; chgrp escucha /etc/escucha/escucha.env
+[ -f /etc/escucha/github_token ] && chgrp escucha /etc/escucha/github_token && chmod 640 /etc/escucha/github_token
 
 echo "== 6/6 Servicios"
 cat > /etc/systemd/system/escucha.service <<UNIT

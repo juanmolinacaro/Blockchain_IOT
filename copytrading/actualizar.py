@@ -9,12 +9,9 @@ from __future__ import annotations
 import hashlib
 import io
 import sys
-import urllib.request
 import zipfile
 from pathlib import Path
 
-ZIP_URL = ("https://github.com/juanmolinacaro/Blockchain_IOT/archive/refs/heads/"
-           "claude/onchain-replication-strategy-8naui6.zip")
 UPDATABLE = ("copytrading/", "windows/", "nube/", "requirements.txt", "requirements-escucha.txt")
 SKIP = ("windows/escuchar_hft.bat",)        # el .bat está en uso mientras corre: no se reemplaza aquí
 
@@ -44,8 +41,8 @@ def apply_zip(data: bytes, root: Path) -> list[str]:
 def main() -> int:
     root = Path(__file__).resolve().parent.parent
     try:
-        with urllib.request.urlopen(ZIP_URL, timeout=60) as resp:
-            data = resp.read()
+        from copytrading.github_privado import read_zip
+        data = read_zip()
         changed = apply_zip(data, root)
     except Exception as exc:
         print(f"No se pudo buscar actualizaciones ({exc}); sigo con la versión actual.")
