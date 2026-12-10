@@ -1626,3 +1626,12 @@ Juan: "revisa el piso del ciclo pasado (~16.000): ¿hubo compras fuertes?". Bina
   5–40 días vuelve a 40.800–38.800 con mucho menos volumen y cierra arriba, se cumple el patrón. Mientras tanto,
   comprar escalonado sigue siendo lo razonable. Falta medir lo de la cadena (salidas de exchanges, mesas OTC, ETF).
 
+## Nuestras lecturas, medidas (desde el 10 dic 2026, `copytrading/lecturas.py`)
+
+Juan: "estamos leyendo el mercado súper bien". Para saberlo con números, cada lectura que hacemos en el chat se anota
+ANTES en `data/lecturas_nuestras.jsonl` con: condición para activarse (`si`), lo que debe pasar (`entonces`), lo
+que la anula (`anula`) y el plazo. Se mide con velas de 1 h (acertó · falló · no llegó · no se activó) y la escucha
+avisa al móvil cuando se resuelve. No se anotan lecturas a posteriori: de los aciertos del 9–10 dic (techo 51.100,
+pérdida de 49.100, trampa tras el IPC) solo entra el techo, el único con nivel y plazo dichos antes. Con ~30
+lecturas activadas ya se puede decir qué tipo (techos, soportes, rupturas, trampas) acertamos más.
+

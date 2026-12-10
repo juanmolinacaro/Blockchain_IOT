@@ -356,6 +356,32 @@ def log_whale_liquidations(state: State, source) -> None:
         log.error("liquidaciones de ballenas: %s", exc)
 
 
+def check_lecturas(state: State, source) -> None:
+    """Cada hora: mide nuestras lecturas (data/lecturas_nuestras.jsonl, leído de GitHub) y avisa cuando una se
+    resuelve. Solo avisa lo resuelto en las últimas 2 h, así un reinicio no repite avisos viejos."""
+    from . import lecturas as lx
+    from .github_privado import read_file
+    try:
+        text = read_file("data/lecturas_nuestras.jsonl").decode("utf-8")
+    except Exception:
+        text = None
+    lecs = lx.load(text=text)
+    if not lecs:
+        return
+    now = int(time.time() * 1000)
+    desde = min(lx.fecha_ms(x["fecha"]) for x in lecs)
+    velas = {}
+    for coin in {x.get("moneda", "BTC") for x in lecs}:
+        try:
+            velas[coin] = source.candles(coin, "1h", desde - 3_600_000, now)
+        except Exception as exc:
+            log.error("lecturas %s: %s", coin, exc)
+    for lec, r in lx.evaluar_todas(lecs, velas, now):
+        if r["estado"] in lx.RESUELTAS and now - r["hora_ms"] <= 2 * 3_600_000:
+            title, body = lx.aviso(lec, r)
+            alert(state, f"lectura-{lec.get('id', lec['fecha'])}", title, body, {"lectura": lec, **r})
+
+
 def check_semaforo(state: State, source) -> None:
     """Al cerrar cada hora: busca los setups del semáforo en BTC y ETH, aplica el filtro de confirmación y
     los registra en la cuenta de papel. Solo los que pasan el filtro llegan al móvil."""
@@ -1446,6 +1472,7 @@ async def run(minutes: float | None = None) -> None:
                             spawn(asyncio.to_thread(close_hour, state, hsnap))
                             spawn(asyncio.to_thread(check_breakouts, state, source))
                             spawn(asyncio.to_thread(check_semaforo, state, source))
+                            spawn(asyncio.to_thread(check_lecturas, state, source))
                             spawn(asyncio.to_thread(log_whale_liquidations, state, source))
                             for coin in COINS:
                                 check_plans(state, coin, hour_close=True)

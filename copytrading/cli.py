@@ -615,6 +615,20 @@ def cmd_candidatas(cfg: Config, args) -> None:
         save(rows)
 
 
+def cmd_lecturas(cfg: Config, args) -> None:
+    import time as _t
+    from .lecturas import evaluar_todas, fecha_ms, load, report
+    lecs = load()
+    if not lecs:
+        print("Todavía no hay lecturas anotadas.")
+        return
+    src = HyperliquidSource(cfg.network)
+    now = int(_t.time() * 1000)
+    desde = min(fecha_ms(x["fecha"]) for x in lecs) - 3_600_000
+    velas = {c: src.candles(c, "1h", desde, now) for c in {x.get("moneda", "BTC") for x in lecs}}
+    print("\n".join(report(evaluar_todas(lecs, velas, now))))
+
+
 def cmd_spot(cfg: Config, args) -> None:
     from .spot import Compra, add, hoy, load, report
 
@@ -767,6 +781,8 @@ def main(argv: list[str] | None = None) -> None:
     cd.add_argument("-n", type=int, default=25)
     cd.add_argument("--no-guardar", action="store_true", help="no escribir data/candidatas.json")
 
+    sub.add_parser("lecturas", help="nuestras lecturas del mercado: cuántas acertaron")
+
     sp = sub.add_parser("spot", help="compras de BTC en spot de Juan: precio medio, ganancia y plan")
     sp.add_argument("--precio", type=float, help="precio de compra en USD")
     sp.add_argument("--btc", type=float, help="BTC comprados")
@@ -827,7 +843,7 @@ def main(argv: list[str] | None = None) -> None:
      "liquidity": cmd_liquidity, "metodo": cmd_metodo,
      "monitor": cmd_monitor, "diario": cmd_diario, "pools": cmd_pools,
      "aviso-prueba": cmd_aviso_prueba, "billeteras": cmd_billeteras, "ballena": cmd_ballena, "hft": cmd_hft, "memoria": cmd_memoria,
-     "trampas": cmd_trampas, "causa": cmd_causa, "rendimiento": cmd_rendimiento, "candidatas": cmd_candidatas, "spot": cmd_spot, "avisos": cmd_avisos, "episodios": cmd_episodios, "papel": cmd_papel, "pesos": cmd_pesos}[args.cmd](cfg, args)
+     "trampas": cmd_trampas, "causa": cmd_causa, "rendimiento": cmd_rendimiento, "candidatas": cmd_candidatas, "spot": cmd_spot, "lecturas": cmd_lecturas, "avisos": cmd_avisos, "episodios": cmd_episodios, "papel": cmd_papel, "pesos": cmd_pesos}[args.cmd](cfg, args)
 
 
 if __name__ == "__main__":

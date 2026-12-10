@@ -75,6 +75,9 @@ de la mecha). Se mide unas semanas antes de decidir si llega al móvil.
   🧱 es lo contrario: compran a mercado y el precio no sube. Máximo uno cada 3 horas por moneda.
 * **🇺🇸 La prima de Coinbase pasó a positiva** (desde el 5 dic, experimental): después de un día en negativo, en
   Coinbase (EE. UU.: fondos, ETF) se paga más que en Binance durante una hora. Señal de piso a confirmar.
+* **🎯 / ❌ / ⌛ / ➖ Lectura acertó / falló / no llegó / no se activó** (desde el 10 dic): cada hora la escucha mide
+  las lecturas que hacemos en el chat (`data/lecturas_nuestras.jsonl`, con su condición, objetivo, anulación y plazo)
+  y avisa cuando una se resuelve. Resumen: `python -m copytrading lecturas`.
 * **🐋 La cuenta líder COMPRA / VENDE agresivo**: la cuenta que gana con más eficiencia (hoy 0xfc66)
   empujó más de $1M en una hora. Medido: la dirección se cumplió a 4 horas en 10 de 12 casos (no en la
   hora siguiente). No es entrada por sí sola: mira la zona y el semáforo.
