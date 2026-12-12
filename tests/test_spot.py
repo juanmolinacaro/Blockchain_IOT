@@ -16,3 +16,9 @@ def test_average_price_and_gain(tmp_path):
 def test_dos_anos():
     from copytrading.spot import dos_anos
     assert dos_anos("2026-12-06") == "2028-12-06" and dos_anos("2028-02-29") == "2030-02-28"
+
+
+def test_plan_venta_suma_con_nucleo():
+    from copytrading.spot import NUCLEO, PLAN_VENTA, GATILLO_VENTA
+    assert abs(sum(p for _, p, _ in PLAN_VENTA) + NUCLEO - 1) < 1e-9
+    assert all(lvl > GATILLO_VENTA for lvl, _, _ in PLAN_VENTA)

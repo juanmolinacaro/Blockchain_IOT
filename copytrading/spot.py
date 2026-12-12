@@ -15,8 +15,18 @@ FILE = Path("data/spot_btc.jsonl")
 PLAN_COMPRA = [(45_000, "muro de compra en el libro (6 dic)"), (43_000, "muro de 243 BTC del 4-5 dic"),
                (40_800, "mínimo del 5 dic: doble piso si vuelve con menos volumen"),
                (38_800, "5 % bajo el mínimo: límite del patrón de doble piso")]
-PLAN_VENTA = [(76_000, "EMA 200 diaria: cambio de tendencia"), (80_000, "empieza la liquidez grande de cortos (1D)"),
-              (88_000, "lo más gordo del mapa diario"), (126_300, "máximo histórico"), (165_000, "objetivo del ciclo")]
+# Plan de Juan (12 dic 2026): no vender nada hasta romper el máximo histórico (126.300). Gatillo: cierre SEMANAL sobre
+# 126.300. Luego vender por partes (% del BTC que tenga ese día) y guardar un núcleo del 30 % que no se vende en el ciclo.
+# Protección: tras la primera venta, un cierre semanal de vuelta bajo 120.000 vende la mitad de lo que quede fuera del núcleo.
+GATILLO_VENTA = 126_300
+PLAN_VENTA = [(130_000, 0.10, "confirmó la ruptura del máximo (cierre semanal sobre 126.300)"),
+              (140_000, 0.15, "primer tramo de descubrimiento de precio"),
+              (150_000, 0.15, "número redondo: mucha venta esperando"),
+              (165_000, 0.20, "objetivo del ciclo (≈ 1,3× el máximo anterior)"),
+              (185_000, 0.10, "estiramiento de euforia")]
+NUCLEO = 0.30
+REFERENCIAS = [(76_000, "EMA 200 diaria: cambio de tendencia (no se vende)"),
+               (80_000, "empieza la liquidez grande de cortos (imán, no se vende)")]
 
 
 @dataclass
@@ -82,9 +92,13 @@ def report(compras: list[Compra], precio: float) -> list[str]:
                   f"todo desde el {max(dos_anos(c.fecha) for c in compras)}. Antes de vender, confirmar con el contador."]
     lines += ["", "Plan de compras (reserva por partes):"]
     lines += [f"  {lvl:>7,} ({lvl / precio - 1:+.1%}) · {why}" for lvl, why in PLAN_COMPRA]
-    lines += ["Plan de ventas por partes (20–25 % en cada uno):"]
-    lines += [f"  {lvl:>7,} ({lvl / precio - 1:+.1%}) · {why} · ganancia sobre tu precio medio "
-              f"{lvl / r['medio'] - 1:+.0%}" for lvl, why in PLAN_VENTA]
+    lines += [f"Plan de ventas: nada hasta un cierre semanal sobre {GATILLO_VENTA:,} (máximo histórico). Luego:"]
+    lines += [f"  {lvl:>7,} ({lvl / precio - 1:+.0%}) · vender {pct:.0%} = {r['btc'] * pct:.4f} BTC ≈ "
+              f"{r['btc'] * pct * lvl:,.0f} USD · {why} · ganancia {lvl / r['medio'] - 1:+.0%}"
+              for lvl, pct, why in PLAN_VENTA]
+    lines += [f"  Núcleo que no se vende en el ciclo: {NUCLEO:.0%} = {r['btc'] * NUCLEO:.4f} BTC",
+              "  Protección: tras la primera venta, cierre semanal bajo 120.000 → vender la mitad de lo que quede fuera"
+              " del núcleo.", "Referencias (no se vende): " + " · ".join(f"{lvl:,} {why}" for lvl, why in REFERENCIAS)]
     return lines
 
 
