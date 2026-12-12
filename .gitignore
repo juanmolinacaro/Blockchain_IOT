@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+config.toml
+.env
+estudios/btc_d.json
+data/spot_btc.jsonl
+data/cache_piso/
+
+# Privado: nunca al repositorio público
+data/la_ruta/*.png
+data/la_ruta/*.jpg
+*.env
+.escucha_ntfy.txt
+.escucha_github.txt
+data/spot_*.jsonl
