@@ -13,3 +13,4 @@ data/la_ruta/*.jpg
 *.env
 .escucha_ntfy.txt
 .escucha_github.txt
+data/spot_*.jsonl
