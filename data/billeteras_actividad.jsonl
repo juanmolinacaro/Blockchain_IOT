@@ -32,3 +32,23 @@
 {"t": 1794492138449, "alias": "Tortuga", "address": "0xf899937184168b1d9dee75acbaa3fef0f52888db", "coin": "ETH", "antes": -257.8705, "despues": -340.7139, "precio": 2010.75}
 {"t": 1794492138449, "alias": "Cóndor", "address": "0x42fd5648cf21c158d15e4f58785760755b3f6623", "coin": "BTC", "antes": 10.18161, "despues": 0.0, "precio": 72467.5}
 {"t": 1794492138449, "alias": "Colibrí", "address": "0x585f4fbe2d2a889c286fa71fb81d01f30773f4b1", "coin": "ETH", "antes": 260.0507, "despues": 259.0, "precio": 2010.75}
+{"t": 1797539285124, "alias": "Águila", "address": "0xbe4e91ae63090eeb4165dfcfc35db3a4eb76e75e", "coin": "BTC", "antes": 5.39027, "despues": 0.0, "precio": 46105.5}
+{"t": 1797539285124, "alias": "Lobo", "address": "0x6041f881358c71d64bc9253c9ba0391df69f7d98", "coin": "BTC", "antes": -41.05365, "despues": -21.15477, "precio": 46105.5}
+{"t": 1797539285124, "alias": "Oso", "address": "0x92ae4209e3a5760903aff0c423312392eb3f86a8", "coin": "BTC", "antes": 0.0, "despues": -10.64373, "precio": 46105.5}
+{"t": 1797539285124, "alias": "Oso", "address": "0x92ae4209e3a5760903aff0c423312392eb3f86a8", "coin": "ETH", "antes": 0.0, "despues": -217.4753, "precio": 1492.95}
+{"t": 1797539285124, "alias": "Tortuga", "address": "0xf899937184168b1d9dee75acbaa3fef0f52888db", "coin": "BTC", "antes": -12.92783, "despues": -17.64368, "precio": 46105.5}
+{"t": 1797539285124, "alias": "Tortuga", "address": "0xf899937184168b1d9dee75acbaa3fef0f52888db", "coin": "ETH", "antes": -340.7139, "despues": -359.5116, "precio": 1492.95}
+{"t": 1797539285124, "alias": "León", "address": "0x054a01da80ee37d5220af5471b1eedbdcd2cdb2f", "coin": "BTC", "antes": 3.0, "despues": 41.0, "precio": 46105.5}
+{"t": 1797539285124, "alias": "Halcón", "address": "0x16bf84af3f85f8c8a97597bf2be549dfe0dee637", "coin": "BTC", "antes": 0.0, "despues": 280.0, "precio": 46105.5}
+{"t": 1797539285124, "alias": "Puma", "address": "0x9237794d8e5c6eb247b20f2e5edd9ad5f530d8ec", "coin": "ETH", "antes": 0.0, "despues": 200.0, "precio": 1492.95}
+{"t": 1797539285124, "alias": "Elefante 1", "address": "0x237152b038d88f4156a0cd71090462de7e3f0883", "coin": "ETH", "antes": 12000.0, "despues": 11533.0, "precio": 1492.95}
+{"t": 1797539285124, "alias": "Elefante 2", "address": "0xbd1c84113c6deb5044be0c2221f9e9403811ff0e", "coin": "ETH", "antes": 9800.0, "despues": 8000.0, "precio": 1492.95}
+{"t": 1797539285124, "alias": "Orca", "address": "0xec7f9f5b31b8f5da6ac6c0973bbd496e16f9df39", "coin": "ETH", "antes": 5960.0, "despues": 4737.0, "precio": 1492.95}
+{"t": 1797539285124, "alias": "Rinoceronte", "address": "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2", "coin": "BTC", "antes": -841.91467, "despues": -1107.83478, "precio": 46105.5}
+{"t": 1797539285124, "alias": "Rinoceronte", "address": "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2", "coin": "ETH", "antes": -3465.0682, "despues": -5.3755, "precio": 1492.95}
+{"t": 1797539285124, "alias": "Toro", "address": "0x6ea486a3426563e23023125f18867117878f0ea7", "coin": "ETH", "antes": -4594.0668, "despues": 10116.2674, "precio": 1492.95}
+{"t": 1797539285124, "alias": "Colibrí", "address": "0x585f4fbe2d2a889c286fa71fb81d01f30773f4b1", "coin": "BTC", "antes": 0.0, "despues": -0.05079, "precio": 46105.5}
+{"t": 1797539285124, "alias": "Colibrí", "address": "0x585f4fbe2d2a889c286fa71fb81d01f30773f4b1", "coin": "ETH", "antes": 259.0, "despues": 418.8727, "precio": 1492.95}
+{"t": 1797539285124, "alias": "Liebre", "address": "0x63d417a577b50c96f4f09148d4e4d70950db0522", "coin": "BTC", "antes": 0.0, "despues": 0.0179, "precio": 46105.5}
+{"t": 1797539285124, "alias": "Liebre", "address": "0x63d417a577b50c96f4f09148d4e4d70950db0522", "coin": "ETH", "antes": 179.4283, "despues": -66.4451, "precio": 1492.95}
+{"t": 1797539285124, "alias": "Ardilla", "address": "0x8f8d2d2565bfb10608a7ce64b48e2aea7875a344", "coin": "BTC", "antes": 15.0, "despues": 12.5, "precio": 46105.5}
